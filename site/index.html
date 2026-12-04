@@ -31,48 +31,57 @@ h3{font-size:25px}.project-number{font-size:14px}.status{font-size:12px}
 .node{font-size:15px}.contact p{font-size:16px}footer{font-size:13px}
 @media(max-width:980px){.container{width:calc(100% - 48px)}header{grid-template-columns:minmax(0,1fr) 300px;gap:28px}}
 @media(max-width:640px){.container{width:calc(100% - 36px)}header{grid-template-columns:1fr;gap:30px}.intro{font-size:16px}nav strong{font-size:12px}nav a{font-size:13px}.badge{font-size:12px}.panel-title{font-size:22px}article{padding:23px}.node{font-size:13px}.eyebrow{font-size:11px}}
+
+/* Language selector */
+.nav-brand{display:flex;align-items:center;gap:14px;min-width:0}
+.language-toggle{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--border);border-radius:7px;flex-shrink:0}
+.language-toggle button{border:0;background:transparent;color:var(--muted);font:600 11px ui-monospace,monospace;padding:5px 7px;border-radius:4px;cursor:pointer}
+.language-toggle button[aria-pressed="true"]{background:var(--accent);color:#0b1120}
+.language-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:640px){.nav-brand{gap:7px}.language-toggle button{padding:5px 5px;font-size:10px}}
+
 </style>
 </head>
 <body>
-  <a class="skip-link" href="#projects">Vai ai progetti</a>
+  <a class="skip-link" href="#projects" data-i18n="skip">Vai ai progetti</a>
   <div class="container">
-    <nav aria-label="Navigazione principale">
-      <strong><span>GG</span> Cloud / DevOps</strong>
-      <div class="nav-links"><a href="#projects">Progetti</a><a href="https://github.com/Gabrielewebdev">GitHub ↗</a></div>
+    <nav aria-label="Navigazione principale" data-i18n-nav>
+      <div class="nav-brand"><strong><span>GG</span> Cloud / DevOps</strong><div class="language-toggle" aria-label="Language selector"><button type="button" data-lang="it" aria-pressed="true">IT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div></div>
+      <div class="nav-links"><a href="#projects" data-i18n="nav_projects">Progetti</a><a href="https://github.com/Gabrielewebdev">GitHub ↗</a></div>
     </nav>
 
     <header>
       <div>
       <p class="eyebrow">AWS · Infrastructure · Automation</p>
       <h1>Gabriele<br><span>Giancane.</span></h1>
-      <p class="intro">
+      <p class="intro" data-i18n="intro">
         Dalla certificazione alla pratica: costruisco progetti su AWS
         per approfondire infrastruttura, sicurezza e automazione
         dei deployment.
       </p>
-      <div class="hero-actions"><a class="button primary" href="#projects">Esplora i progetti <span aria-hidden="true">↘</span></a><a class="button" href="https://github.com/Gabrielewebdev">Profilo GitHub ↗</a></div>
+      <div class="hero-actions"><a class="button primary" href="#projects"><span data-i18n="explore">Esplora i progetti</span> <span aria-hidden="true">↘</span></a><a class="button" href="https://github.com/Gabrielewebdev"><span data-i18n="github">Profilo GitHub</span> ↗</a></div>
       <span class="badge">
         AWS Certified Solutions Architect – Associate
       </span>
       </div>
       <aside class="hero-panel" aria-label="Percorso e tecnologie">
-        <div class="panel-top"><span><span class="live-dot"></span>Il mio percorso</span><span>01 — 03</span></div>
-        <p class="panel-label">Obiettivo professionale</p>
-        <p class="panel-title">Cloud engineering.<br>Automazione.<br>Pratica su AWS.</p>
-        <div class="stack-row"><span>Infrastruttura</span><b>Terraform / CloudFormation</b></div>
-        <div class="stack-row"><span>Applicazioni</span><b>Python / Docker</b></div>
+        <div class="panel-top"><span><span class="live-dot"></span><span data-i18n="journey">Il mio percorso</span></span><span>01 — 03</span></div>
+        <p class="panel-label" data-i18n="objective">Obiettivo professionale</p>
+        <p class="panel-title" data-i18n="panel_title">Cloud engineering.<br>Automazione.<br>Pratica su AWS.</p>
+        <div class="stack-row"><span data-i18n="infrastructure">Infrastruttura</span><b>Terraform / CloudFormation</b></div>
+        <div class="stack-row"><span data-i18n="applications">Applicazioni</span><b>Python / Docker</b></div>
         <div class="stack-row"><span>CI/CD</span><b>GitHub Actions</b></div>
       </aside>
     </header>
 
     <main>
-      <div class="section-heading"><div><p class="eyebrow">Portfolio / Progetti selezionati</p><h2 id="projects">Dall’idea al deployment.</h2></div><p class="section-note">03 progetti completati · Codice aperto su GitHub</p></div>
+      <div class="section-heading"><div><p class="eyebrow" data-i18n="section_eyebrow">Portfolio / Progetti selezionati</p><h2 id="projects" data-i18n="section_title">Dall’idea al deployment.</h2></div><p class="section-note" data-i18n="section_note">03 progetti completati · Codice aperto su GitHub</p></div>
 
       <div class="projects">
         <article aria-labelledby="portfolio-title">
-          <div class="card-top"><span class="project-number">/ 01</span><span class="status">Completato</span></div>
-          <h3 id="portfolio-title">Portfolio su AWS</h3>
-          <p>
+          <div class="card-top"><span class="project-number">/ 01</span><span class="status" data-i18n="completed">Completato</span></div>
+          <h3 id="portfolio-title" data-i18n="portfolio_title">Portfolio su AWS</h3>
+          <p data-i18n="portfolio_desc">
             Sito statico con bucket privato, distribuzione HTTPS
             e infrastruttura definita come codice.
             Il progetto include una pipeline di pubblicazione con OIDC.
@@ -85,20 +94,20 @@ h3{font-size:25px}.project-number{font-size:14px}.status{font-size:12px}
           </div>
           <a class="project-link"
              href="https://github.com/Gabrielewebdev/portfolio-site">
-            Codice e documentazione <span aria-hidden="true">↗</span>
+            <span data-i18n="code">Codice e documentazione</span> <span aria-hidden="true">↗</span>
           </a>
         </article>
 
         <article aria-labelledby="serverless-title">
-          <div class="card-top"><span class="project-number">/ 02</span><span class="status">Completato</span></div>
-          <h3 id="serverless-title">API Notes serverless</h3>
-          <p>
+          <div class="card-top"><span class="project-number">/ 02</span><span class="status" data-i18n="completed">Completato</span></div>
+          <h3 id="serverless-title" data-i18n="serverless_title">API Notes serverless</h3>
+          <p data-i18n="serverless_desc1">
             API Python con autenticazione IAM e paginazione:
             API Gateway, Lambda e DynamoDB.
             Infrastruttura gestita con Terraform e stato remoto su S3,
             con deploy automatico tramite GitHub Actions e OIDC.
           </p>
-          <p>
+          <p data-i18n="serverless_desc2">
             74 test automatici, verifiche sull'API AWS,
             allarme CloudWatch verificato e prova di distruzione
             e ricreazione completata. Pacchetto Lambda riproducibile
@@ -120,21 +129,21 @@ h3{font-size:25px}.project-number{font-size:14px}.status{font-size:12px}
         </article>
 
         <article aria-labelledby="ec2-title">
-          <div class="card-top"><span class="project-number">/ 03</span><span class="status">Completato</span></div>
-          <h3 id="ec2-title">API Notes su EC2</h3>
-          <p>
+          <div class="card-top"><span class="project-number">/ 03</span><span class="status" data-i18n="completed">Completato</span></div>
+          <h3 id="ec2-title" data-i18n="ec2_title">API Notes su EC2</h3>
+          <p data-i18n="ec2_desc1">
             API FastAPI in container Docker su EC2, dietro un ALB HTTPS
             e un Auto Scaling Group distribuito su due Availability Zone.
             Terraform gestisce rete e infrastruttura; GitHub Actions
             distribuisce immagini ECR tramite OIDC.
           </p>
-          <p>
+          <p data-i18n="ec2_desc2">
             15 test automatici, deploy e rollback verificati,
             sostituzione automatica delle istanze, scale-out reale sotto
             carico CPU e recupero di una nota da backup DynamoDB.
             Accesso amministrativo tramite SSM e chiave API in Parameter Store.
           </p>
-          <p>
+          <p data-i18n="ec2_desc3">
             Ambiente distrutto dopo le prove per contenere i costi;
             codice e procedure di ricreazione disponibili nel repository.
           </p>
@@ -156,16 +165,16 @@ h3{font-size:25px}.project-number{font-size:14px}.status{font-size:12px}
       </div>
 
       <section class="architecture" aria-labelledby="architecture-title">
-        <p class="eyebrow">Progetto 01 / Architettura implementata</p>
-        <h2 id="architecture-title">Come viene distribuito il portfolio</h2>
-        <p>
+        <p class="eyebrow" data-i18n="arch_eyebrow">Progetto 01 / Architettura implementata</p>
+        <h2 id="architecture-title" data-i18n="arch_title">Come viene distribuito il portfolio</h2>
+        <p data-i18n="arch_desc1">
           Route 53 risolve il dominio verso CloudFront.
           CloudFront termina HTTPS con un certificato ACM
           e recupera i file dal bucket S3 privato tramite OAC.
         </p>
 
         <div class="flow"
-             aria-label="Il browser risolve il dominio tramite Route 53 e richiede il sito a CloudFront, che accede a S3 privato tramite OAC">
+             aria-label="Il browser risolve il dominio tramite Route 53 e richiede il sito a CloudFront, che accede a S3 privato tramite OAC" data-i18n-flow>
           <span class="node">Browser</span>
           <span class="arrow" aria-hidden="true">→</span>
           <span class="node">CloudFront · HTTPS</span>
@@ -173,16 +182,132 @@ h3{font-size:25px}.project-number{font-size:14px}.status{font-size:12px}
           <span class="node">S3 privato · OAC</span>
         </div>
 
-        <p>
+        <p data-i18n="arch_desc2">
           CloudFormation definisce l'infrastruttura.
           La pipeline usa GitHub Actions e un ruolo IAM
           assunto tramite OIDC, senza access key nei secrets.
         </p>
       </section>
-      <section class="contact" aria-labelledby="contact-title"><div><p class="eyebrow">Il prossimo passo</p><h2 id="contact-title">Pronto a crescere in un team.</h2><p>Cerco la mia prima opportunità come Junior Cloud o DevOps Engineer.</p></div><a class="button" href="https://www.linkedin.com/in/gabriele-giancane-7405ba444/">Conosciamoci su LinkedIn ↗</a></section>
+      <section class="contact" aria-labelledby="contact-title"><div><p class="eyebrow" data-i18n="contact_eyebrow">Il prossimo passo</p><h2 id="contact-title" data-i18n="contact_title">Pronto a crescere in un team.</h2><p data-i18n="contact_desc">Cerco la mia prima opportunità come Junior Cloud o DevOps Engineer.</p></div><a class="button" href="https://www.linkedin.com/in/gabriele-giancane-7405ba444/"><span data-i18n="linkedin">Conosciamoci su LinkedIn</span> ↗</a></section>
     </main>
 
-    <footer><span>© 2026 Gabriele Giancane · Progetti pratici AWS</span><span>Realizzato su AWS · Infrastructure as Code</span></footer>
+    <footer><span data-i18n="footer1">© 2026 Gabriele Giancane · Progetti pratici AWS</span><span data-i18n="footer2">Realizzato su AWS · Infrastructure as Code</span></footer>
   </div>
+
+<script>
+(() => {
+  const translations = {
+    it: {
+      skip: "Vai ai progetti",
+      nav_projects: "Progetti",
+      intro: "Dalla certificazione alla pratica: costruisco progetti su AWS per approfondire infrastruttura, sicurezza e automazione dei deployment.",
+      explore: "Esplora i progetti",
+      github: "Profilo GitHub",
+      journey: "Il mio percorso",
+      objective: "Obiettivo professionale",
+      panel_title: "Cloud engineering.<br>Automazione.<br>Pratica su AWS.",
+      infrastructure: "Infrastruttura",
+      applications: "Applicazioni",
+      section_eyebrow: "Portfolio / Progetti selezionati",
+      section_title: "Dall’idea al deployment.",
+      section_note: "03 progetti completati · Codice aperto su GitHub",
+      completed: "Completato",
+      portfolio_title: "Portfolio su AWS",
+      portfolio_desc: "Sito statico con bucket privato, distribuzione HTTPS e infrastruttura definita come codice. Il progetto include una pipeline di pubblicazione con OIDC.",
+      code: "Codice e documentazione",
+      serverless_title: "API Notes serverless",
+      serverless_desc1: "API Python con autenticazione IAM e paginazione: API Gateway, Lambda e DynamoDB. Infrastruttura gestita con Terraform e stato remoto su S3, con deploy automatico tramite GitHub Actions e OIDC.",
+      serverless_desc2: "74 test automatici, verifiche sull'API AWS, allarme CloudWatch verificato e prova di distruzione e ricreazione completata. Pacchetto Lambda riproducibile tra ambiente locale e CI.",
+      ec2_title: "API Notes su EC2",
+      ec2_desc1: "API FastAPI in container Docker su EC2, dietro un ALB HTTPS e un Auto Scaling Group distribuito su due Availability Zone. Terraform gestisce rete e infrastruttura; GitHub Actions distribuisce immagini ECR tramite OIDC.",
+      ec2_desc2: "15 test automatici, deploy e rollback verificati, sostituzione automatica delle istanze, scale-out reale sotto carico CPU e recupero di una nota da backup DynamoDB. Accesso amministrativo tramite SSM e chiave API in Parameter Store.",
+      ec2_desc3: "Ambiente distrutto dopo le prove per contenere i costi; codice e procedure di ricreazione disponibili nel repository.",
+      arch_eyebrow: "Progetto 01 / Architettura implementata",
+      arch_title: "Come viene distribuito il portfolio",
+      arch_desc1: "Route 53 risolve il dominio verso CloudFront. CloudFront termina HTTPS con un certificato ACM e recupera i file dal bucket S3 privato tramite OAC.",
+      arch_desc2: "CloudFormation definisce l'infrastruttura. La pipeline usa GitHub Actions e un ruolo IAM assunto tramite OIDC, senza access key nei secrets.",
+      contact_eyebrow: "Il prossimo passo",
+      contact_title: "Pronto a crescere in un team.",
+      contact_desc: "Cerco la mia prima opportunità come Junior Cloud o DevOps Engineer.",
+      linkedin: "Conosciamoci su LinkedIn",
+      footer1: "© 2026 Gabriele Giancane · Progetti pratici AWS",
+      footer2: "Realizzato su AWS · Infrastructure as Code"
+    },
+    en: {
+      skip: "Skip to projects",
+      nav_projects: "Projects",
+      intro: "From certification to hands-on practice: I build AWS projects to deepen my understanding of infrastructure, security and deployment automation.",
+      explore: "Explore projects",
+      github: "GitHub profile",
+      journey: "My journey",
+      objective: "Career focus",
+      panel_title: "Cloud engineering.<br>Automation.<br>Hands-on AWS.",
+      infrastructure: "Infrastructure",
+      applications: "Applications",
+      section_eyebrow: "Portfolio / Selected projects",
+      section_title: "From idea to deployment.",
+      section_note: "03 completed projects · Open-source code on GitHub",
+      completed: "Completed",
+      portfolio_title: "AWS Portfolio Website",
+      portfolio_desc: "Static website with a private S3 bucket, HTTPS delivery and infrastructure defined as code. The project includes a deployment pipeline using OIDC.",
+      code: "Source code & documentation",
+      serverless_title: "Serverless Notes API",
+      serverless_desc1: "Python API with IAM authentication and pagination, built with API Gateway, Lambda and DynamoDB. Infrastructure managed with Terraform and remote state on S3, with automated deployment through GitHub Actions and OIDC.",
+      serverless_desc2: "74 automated tests, live AWS API checks, a verified CloudWatch alarm, and a completed infrastructure teardown and recreation test. Reproducible Lambda packaging across local and CI environments.",
+      ec2_title: "Notes API on EC2",
+      ec2_desc1: "FastAPI application running in a Docker container on EC2, behind an HTTPS ALB and an Auto Scaling Group deployed across two Availability Zones. Terraform manages the network and infrastructure; GitHub Actions deploys ECR images through OIDC.",
+      ec2_desc2: "15 automated tests, verified deployment and rollback, automatic instance replacement, real CPU-based scale-out and recovery of a DynamoDB note from backup. Administrative access through SSM and API key management with Parameter Store.",
+      ec2_desc3: "The environment was destroyed after testing to control costs; source code and recreation procedures are available in the repository.",
+      arch_eyebrow: "Project 01 / Implemented architecture",
+      arch_title: "How the portfolio is delivered",
+      arch_desc1: "Route 53 resolves the domain to CloudFront. CloudFront terminates HTTPS using an ACM certificate and retrieves files from the private S3 bucket through OAC.",
+      arch_desc2: "CloudFormation defines the infrastructure. The pipeline uses GitHub Actions and an IAM role assumed through OIDC, with no access keys stored in secrets.",
+      contact_eyebrow: "What's next",
+      contact_title: "Ready to grow as part of a team.",
+      contact_desc: "I'm looking for my first opportunity as a Junior Cloud or DevOps Engineer.",
+      linkedin: "Connect with me on LinkedIn",
+      footer1: "© 2026 Gabriele Giancane · Hands-on AWS projects",
+      footer2: "Built on AWS · Infrastructure as Code"
+    }
+  };
+
+  function setLanguage(lang) {
+    const selected = translations[lang] ? lang : "it";
+    document.documentElement.lang = selected;
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.dataset.i18n;
+      if (translations[selected][key] !== undefined) {
+        el.innerHTML = translations[selected][key];
+      }
+    });
+    document.querySelectorAll("[data-lang]").forEach(button => {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
+    });
+    const flow = document.querySelector("[data-i18n-flow]");
+    if (flow) {
+      flow.setAttribute("aria-label", selected === "en"
+        ? "The browser resolves the domain through Route 53 and requests the website from CloudFront, which accesses private S3 through OAC"
+        : "Il browser risolve il dominio tramite Route 53 e richiede il sito a CloudFront, che accede a S3 privato tramite OAC");
+    }
+    const nav = document.querySelector("[data-i18n-nav]");
+    if (nav) nav.setAttribute("aria-label", selected === "en" ? "Main navigation" : "Navigazione principale");
+    const aside = document.querySelector(".hero-panel");
+    if (aside) aside.setAttribute("aria-label", selected === "en" ? "Career path and technologies" : "Percorso e tecnologie");
+    document.querySelector('meta[name="description"]').content = selected === "en"
+      ? "Gabriele Giancane's portfolio: hands-on AWS projects, infrastructure as code and automation."
+      : "Portfolio di Gabriele Giancane: progetti pratici AWS, infrastruttura come codice e automazione.";
+    try { localStorage.setItem("portfolio-language", selected); } catch (_) {}
+  }
+
+  document.querySelectorAll("[data-lang]").forEach(button => {
+    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+  });
+
+  let saved = "it";
+  try { saved = localStorage.getItem("portfolio-language") || "it"; } catch (_) {}
+  setLanguage(saved);
+})();
+</script>
+
 </body>
 </html>
